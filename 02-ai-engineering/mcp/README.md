@@ -76,12 +76,51 @@ Agent Cards (JSON metadata at `/.well-known/agent.json`), task lifecycle (submit
 ### 6. MCP + A2A together (30 min)
 The architecture: each agent uses MCP internally for tool access. Agents expose A2A interface to each other. Orchestrator talks A2A to specialists. Specialists talk MCP to their tools.
 
+## MCP servers worth knowing
+
+You don't need to build every integration from scratch. These are production-ready:
+
+| Server | What It Does | Install |
+|--------|-------------|---------|
+| **GitHub (official)** | Full repo access: PRs, issues, code search, Actions | `claude mcp add --transport http github` |
+| **Playwright** | Browser automation, screenshots, accessibility tree. 30K stars. | `npx @playwright/mcp@latest` |
+| **Sentry (official)** | Pull production errors, stack traces, breadcrumbs | `claude mcp add --transport http sentry` |
+| **Context7** | Live, version-pinned library docs in agent context | `npx @upstash/context7-mcp` |
+| **Supabase (official)** | Postgres, auth, storage, edge functions | HTTP transport |
+| **Firecrawl** | Scrape any URL into clean markdown/JSON | Requires API key |
+| **Notion (official)** | Read/write pages, databases, properties | HTTP transport |
+| **Linear** | Tickets, sprints, project status | `npx @linear/mcp-server` |
+| **Composio** | Single endpoint for 250+ app integrations | Managed OAuth |
+| **E2B** | Secure code execution in isolated cloud sandboxes | Requires API key |
+
+**MCP server registries:** modelcontextprotocol.io/examples (official), awesome-mcp-servers (GitHub), glama.ai/mcp/servers (searchable marketplace)
+
+### operational rules
+
+- **Sweet spot: 3-6 active servers.** Past ~50 visible tools, model selection accuracy degrades. Each server burns 5K-15K tokens in context.
+- User scope (`~/.claude/settings.json`) for stable servers (GitHub, Context7). Project scope (`.claude/settings.json` in repo) for project-specific ones.
+- Always use **read-only credentials** for database servers.
+- **Environment variable interpolation** for secrets — never hardcode tokens.
+- Use the official server when one exists. Delete community forks.
+
+## Claude Code plugins worth knowing
+
+| Plugin | What It Does |
+|--------|-------------|
+| **everything-claude-code (ecc)** | 48 agents, 183 skills, 79 commands across 20+ stacks. 169K+ installs. |
+| **feature-dev** | 7-phase structured feature development with multi-agent codebase exploration. 89K+ installs. |
+| **/simplify** | 3 parallel review agents (reuse, quality, efficiency) for post-implementation QA |
+| **/code-review** | 4 independent review agents with confidence scoring |
+| **mempalace** | Pure MCP memory plugin. 19 tools, RAG-enhanced recall across sessions. 57K+ installs. |
+
 ## resources
 
 1. **MCP official docs** (modelcontextprotocol.io) — Start with "2026-07-28 Release Candidate" blog post, then Core Architecture, Building Servers. The source of truth. (2 hrs)
-2. **"What Every MCP Builder Needs to Know Before July"** (gravitee.io) — Best walkthrough of every breaking change. Read the migration checklist. (45 min)
-3. **"The State of MCP: Everything That Changed in H1 2026"** (dev.to) — Full context: governance, security, MCP Apps, stateless migration. (30 min)
-4. **Google's "Developer's Guide to AI Agent Protocols"** — MCP + A2A composition. (45 min)
+2. **Anthropic Academy "Building MCP Servers"** (free) — Official course. ~4 hours. Hands-on. (4 hrs)
+3. **"What Every MCP Builder Needs to Know Before July"** (gravitee.io) — Best walkthrough of every breaking change. Read the migration checklist. (45 min)
+4. **"The State of MCP: Everything That Changed in H1 2026"** (dev.to) — Full context: governance, security, MCP Apps, stateless migration. (30 min)
+5. **"The MCP Ecosystem in 2026"** (requesty.ai) — 97M monthly SDK downloads, MCP Apps, security, gateway patterns. (30 min)
+6. **Google's "Developer's Guide to AI Agent Protocols"** — MCP + A2A composition. (45 min)
 
 ## build it (4 hrs) — [skip to here]
 

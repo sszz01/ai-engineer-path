@@ -23,6 +23,7 @@
 
 | Book | When to Use |
 |------|------------|
+| **AI Engineering Field Guide** (alexeygrigorev, GitHub, free) | Based on 4,894 real job descriptions. What companies actually hire for. 51 company breakdowns. THE job search reference. |
 | **Design APIs You Won't Hate** (Phil Sturgeon) | When designing REST APIs |
 | **The Copenhagen Book** (thecopenhagenbook.com, free) | When implementing auth |
 | **System Design Interview Vol 1** (Alex Xu) | When you need system design patterns. Chapters 1-6. |

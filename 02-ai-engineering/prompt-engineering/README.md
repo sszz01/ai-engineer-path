@@ -38,8 +38,10 @@ The tools you give a model and the memories you persist are CONTEXT decisions. W
 ## resources
 
 1. **Anthropic's prompt engineering guide** — Still the best. Read every page. Focus on: system prompts, XML tags, CoT, tool use. (2 hrs)
-2. **"Context Engineering vs Prompt Engineering" (Levelop.dev, June 2026)** — Best overview of the shift. Karpathy and Lütke quotes. Mental model for the whole discipline. (20 min)
-3. **Anthropic's "Building Effective Agents" guide** — How context engineering applies to agent systems. (45 min)
+2. **Anthropic's "Effective Context Engineering for AI Agents"** (anthropic.com/engineering) — Official Anthropic guide on context as a finite resource for agents. The source of truth. (45 min)
+3. **"Context Engineering: The Most Important AI Skill of 2026"** (ilirivezaj.com) — Most thorough single-author treatment. Four layers of context, ACE pattern for self-updating context pipelines, agent memory architecture. From production multi-agent experience. (30 min)
+4. **"Agentic Search for Context Engineering"** (Leonie Monigatti, Weaviate) — Workshop from AI Engineer Europe 2026. Key insight: "context engineering is about 80% agentic search." Has companion code repo + slides. (30 min)
+5. **Anthropic's "Building Effective Agents" guide** — How context engineering applies to agent systems. (45 min)
 
 ## build it (4 hrs) — [skip to here]
 

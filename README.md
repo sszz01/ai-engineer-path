@@ -67,14 +67,28 @@ No fake badges. No streaks (streaks punish missed days — we don't do that here
 
 | What | The Move |
 |------|---------|
-| Agent frameworks | Claude Agent SDK (start) → LangGraph (production) → PydanticAI (typed) |
+| Agent frameworks | Claude Agent SDK (start) → LangGraph (production) → PydanticAI (typed, 16K+ stars) |
 | Integration standard | MCP `2026-07-28` spec (stateless, MCP Apps, Tasks) + A2A (agent-to-agent) |
 | The meta-skill | **Context engineering** > prompt engineering. It's about what the model knows, not how you ask. |
 | MCP breaking change | July 2026 spec kills sessions. Stateless. Learn the new way, not the old. |
 | Top RAG skill | Hybrid search (BM25 + vector) with reranking. Vectorless RAG emerging. |
 | Solo founder stack | Next.js + Supabase + Vercel + Claude API + Stripe. Under $50/mo. |
-| What's getting you hired | Shipped projects with evals > certifications > GitHub stars > degrees |
+| Python toolchain | **uv** (package mgmt) + **ruff** (lint/format) + typed Python + DuckDB |
+| What's getting you hired | Shipped projects with evals > post-mortems > everything else |
+| What does NOT matter | PhD, certifications, Kaggle medals, PyTorch, fine-tuning experience (18% of job posts) |
 | MCP security | 30+ CVEs in H1 2026. Tool poisoning is real. Learn defenses. |
+
+## What Actually Gets You Hired (from 4,894 real job descriptions)
+
+Based on [alexeygrigorev/ai-engineering-field-guide](https://github.com/alexeygrigorev/ai-engineering-field-guide) analysis:
+
+**Table stakes:** Python (typed, async, FastAPI), RAG architecture, LLM API integration, Docker
+
+**What separates you:** Eval infrastructure (Langfuse, promptfoo), agent-loop debugging, cost ops (model routing, token budgets), production reliability (retries, fallbacks, structured outputs), observability
+
+**The ratio:** "The 2026 AI engineer job is 40% software engineering, 30% system design, 20% LLM integration, 10% ML theory. Most candidates prepare in the exact opposite ratio."
+
+**Strongest portfolio signal:** Post-mortems. "The honest write-up of something that broke and how you fixed it" is the artifact founders remember most.
 
 ## Progress Tracker
 
